@@ -1,90 +1,64 @@
-# FinAI Dashboard — Frontend de Inteligência Financeira Pessoal
+# FinAI Dashboard — Frontend
 
-Frontend moderno desenvolvido em **Next.js 16 (App Router)** e **React 19** para gestão de finanças pessoais, ingestão de extratos bancários, métricas analíticas e consultor financeiro virtual via inteligência artificial em tempo real.
+Interface web da plataforma de inteligência financeira pessoal desenvolvida como Trabalho de Conclusão de Curso (Ciência da Computação — UVA, 2026), conectada à API do [backend](https://github.com/Projeto-TCC-Dash/projeto-backend-dashboard).
 
----
+## Funcionalidades
 
-## 🛠️ Stack Tecnológica
+- **Autenticação e BYOK**: login/cadastro por e-mail e senha, vínculo com Google OAuth 2.0, perfil financeiro e configuração da chave pessoal do Google Gemini.
+- **Contas e Extratos**: gestão de contas bancárias, cartões e investimentos, importação de arquivos `.ofx` e `.csv`, edição manual e categorização em lote por IA.
+- **Dashboard e Consultor IA**: métricas mensais com segregação de pagamento de faturas, evolução multi-mês, diagnóstico financeiro e consultor virtual em tempo real via streaming (SSE).
+- **Orçamentos, Patrimônio e Fiscal**: tetos de gastos por categoria, alocação de carteira por macroclasses, triagem fiscal (IRPF/PJ) com OCR de comprovantes e exportação em CSV, XLSX e PDF.
 
-- **Framework**: Next.js 16.4 (App Router, Turbopack)
-- **Linguagem**: TypeScript 5 (Modo Estrito, zero `any`)
-- **Biblioteca de Interface**: React 19, Tailwind CSS v4, Lucide Icons, Shadcn UI / Base UI
-- **Gerenciamento de Estado & Cache**: TanStack Query (`@tanstack/react-query` v5)
-- **Comunicação em Tempo Real**: Streams SSE nativos com `ReadableStream` e decodificação progressiva UTF-8
-- **Testes Automatizados**: Vitest + React Testing Library + `happy-dom` (434 testes em 89 arquivos)
-- **Padronização**: ESLint + Prettier
+## Stack
 
----
+- **Framework**: Next.js 16 (App Router) e React 19
+- **Linguagem & Estilo**: TypeScript (strict), Tailwind CSS v4, Shadcn UI / Base UI, Lucide Icons
+- **Estado & Gráficos**: TanStack Query v5, Recharts, Lightweight Charts
+- **Testes & Qualidade**: Vitest, React Testing Library, ESLint, Prettier
 
-## 🚀 Como Executar o Projeto
+## Como Executar
 
-### 1. Pré-requisitos
-- Node.js 20+ e `pnpm` instalados.
-- Backend da API (`projeto-backend-dashboard-sdd`) em execução na porta `3000`.
+### Pré-requisitos
 
-### 2. Configurar Variáveis de Ambiente
-Copie o arquivo de exemplo para criar seu `.env.local`:
+- Node.js 20+ e `pnpm`
+- API do backend em execução na porta `3000`
+
+### 1. Variáveis de Ambiente
+
+Copie o arquivo de exemplo para criar o `.env.local`:
+
 ```bash
 cp .env.example .env.local
 ```
 
-O conteúdo padrão aponta para o backend Fastify e configura o Client ID do Google OAuth:
+Variáveis definidas em [`.env.example`](.env.example):
+
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3000
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
 ```
 
-> **Nota**: O `next.config.ts` possui proxy automático (`rewrites`) de `/api/*` para o backend, facilitando o desenvolvimento sem bloqueios de CORS.
+> O `next.config.ts` encaminha requisições de `/api/*` para o backend via `rewrites` em desenvolvimento.
 
-### 3. Instalar Dependências
+### 2. Instalação e Execução
+
 ```bash
 pnpm install
-```
-
-### 4. Iniciar o Servidor de Desenvolvimento
-```bash
 pnpm dev
 ```
-Acesse a aplicação no navegador em `http://localhost:3001` (`next dev -p 3001`).
 
----
+A aplicação fica disponível em `http://localhost:3001`.
 
-## 🧪 Scripts de Qualidade e Testes
+## Scripts Disponíveis
 
 ```bash
-# Executar suíte completa de testes automatizados (434 testes)
-pnpm test
-
-# Verificação estática de tipos TypeScript
-pnpm typecheck
-
-# Executar linter de código
-pnpm lint
-
-# Formatação de arquivos com Prettier
-pnpm format
-
-# Build de produção otimizado
-pnpm build
+pnpm test        # Executa a suíte de testes (Vitest)
+pnpm typecheck   # Verificação estática de tipos (tsc --noEmit)
+pnpm lint        # Verificação com ESLint
+pnpm format      # Formatação com Prettier
+pnpm build       # Build de produção
 ```
 
----
+## Escopo e Limitações
 
-## 🧭 Mapeamento das Funcionalidades (Spec-Kit)
-
-Todas as funcionalidades foram arquitetadas e construídas através do fluxo do **Spec-Kit**:
-
-1. **Feature 1: Autenticação, Shell Base e Gestão BYOK** (`specs/001-auth-shell-byok`)
-   - Login, cadastro, persistência de JWT, layout responsivo com Dark/Light mode e modal de ativação da chave Gemini no Google AI Studio.
-2. **Feature 2: Ingestão de Extratos e Gestão de Transações** (`specs/002-transactions-management`)
-   - Upload Drag-and-drop de `.ofx` e `.csv`, tabela de lançamentos com filtros e edição manual (`PATCH`), além de categorização em lote por IA.
-3. **Feature 3: Dashboard Financeiro e Diagnóstico com IA** (`specs/003-dashboard-metrics-analysis`)
-   - Seletor de mês, 4 cards de KPIs financeiros, gráfico de rosca de categorias e parecer consultivo de IA com cache inteligente de 24h.
-4. **Feature 4: Consultor Financeiro Virtual com Streaming SSE** (`specs/004-virtual-financial-advisor`)
-   - Chat lateral deslizante (Drawer) global e página cheia (`/chat`), efeito de digitação contínua, botão "Parar resposta", chips de atalho orçamentários e recuperação de sessão.
-5. **Features 5–11: Perfil Financeiro, Contas, Segurança, Exportação e Metas** (`specs/005` a `specs/011`)
-   - Onboarding de perfil financeiro e metas, CRUD de contas bancárias/cartões, segregação de faturas, vínculo/desvínculo Google OAuth, exportação CSV/XLSX/PDF e gestão de avatar/perfil.
-6. **Features 12–15: Responsividade, Design System, Multi-Mês e Módulo Fiscal/Patrimonial** (`specs/012` a `specs/015`)
-   - Responsividade em 6 faixas, gráficos multi-mês (`lightweight-charts` / `recharts`), orçamentos mensais, alocação de carteira por macroclasses e módulo fiscal IRPF/PJ + OCR.
-7. **Features 16–17: Hardening de Sessão, Cache Sync e Refatoração** (`specs/016` e `specs/017`)
-   - Revogação de sessão no logout (`POST /api/auth/logout`), limpeza automática em `401`, reuso centralizado via `rawApiFetch` e invalidação completa de caches no TanStack Query.
+A entrada de transações depende de extratos `.ofx` e `.csv` exportados pelo usuário (sem sincronização automática via Open Finance). Os módulos de investimentos e planejamento fiscal atuam apenas como apoio organizacional e não substituem recomendações reguladas ou serviços contábeis formais.
